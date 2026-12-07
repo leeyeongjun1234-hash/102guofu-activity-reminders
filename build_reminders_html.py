@@ -53,6 +53,7 @@ HIDDEN_ACTIVITY_IDS_BY_START_DAY = {
 HIDDEN_ACTIVITY_NAMES_BY_START_DAY = {
     date(2026, 10, 13): {"一口价更新第五代"},
     date(2026, 11, 24): {"弹珠", "标头展示活动 / 强力野怪", "珍宝商店"},
+    date(2026, 12, 8): {"落潮海岸", "珍宝商店", "潮起潮落"},
 }
 HIDDEN_ACTIVITY_META_BY_START_DAY = {
     date(2026, 10, 13): {"周年庆第五章"},
