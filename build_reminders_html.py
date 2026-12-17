@@ -376,7 +376,12 @@ def package_details(item: Reminder) -> str:
     generic_sections = []
     for display, detail_lines in generic_package_blocks(item.raw):
         # 整段内容就是卡片标题本身时，不再作为配套礼包重复展示一次
-        if all(coded_text_key(line) == card_title for line in display):
+        is_self_config = (
+            display
+            and coded_text_key(display[0]) == card_title
+            and not any(GENERIC_PACKAGE_LINE_RE.match(line) for line in display[1:])
+        )
+        if is_self_config or all(coded_text_key(line) == card_title for line in display):
             continue
         details = []
         for line in detail_lines:
