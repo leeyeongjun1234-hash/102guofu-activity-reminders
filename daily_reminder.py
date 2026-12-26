@@ -20,6 +20,7 @@ ACTIVITY_MAPPING_SOURCE = Path("活动与礼包对应关系.xlsx")
 YEAR = 2026
 FORCED_ACTIVITY_ID_NAMES = {"落潮海岸", "黑骑士", "珍宝商店", "自选周卡", "特化蚁对决", "蚁后对决"}
 EIGHT_FIFTEEN_ACTIVITIES = {"特化蚁对决", "蚁后对决"}
+NINE_O_CLOCK_ACTIVITIES = {"旅行虫"}
 EVOLUTION_RECHARGE_ACTIVITY_LINES = [
     "1900180：连续充值（进化开启第一套）",
     "1900133: 连续充值（进化开启第二套）",
@@ -32,6 +33,7 @@ EVOLUTION_RECHARGE_RANGE_ACTIVITY_LINE = "1900084：【国服】五日随心储"
 DISPLAY_NAME_OVERRIDES = {
     "进化连冲": "\n".join(EVOLUTION_RECHARGE_ACTIVITY_LINES),
     "风中飞翔活动": "1000361：风中飞翔（含bp）",
+    "旅行虫": "1000122：小游戏-瓢虫大冒险",
 }
 MARMOT_SHIELD_MAIL_TITLE = "土拨鼠、罩子、邮件"
 MARMOT_PACKAGE_LINE = "32364: 火力全开：进攻土拨鼠（26/6/30版本）"
@@ -110,6 +112,7 @@ DURATIONS = [
     ("无限寻宝", "2天", 2),
     ("蚁群狂欢", "3天", 3),
     ("蚁群嘉年华", "5天", 5),
+    ("旅行虫", "7天", 7),
     ("旱季来临", "7天", 7),
     ("回归自然", "7天", 7),
     ("万物新生", "7天", 7),
@@ -841,11 +844,13 @@ def normalize_server(value: str) -> str:
 def time_range(start_day: date, duration_label: str, days: int | None, name: str = "") -> str:
     start_hour = 8
     start_minute = 15 if name in EIGHT_FIFTEEN_ACTIVITIES else 0
+    if name in NINE_O_CLOCK_ACTIVITIES:
+        start_hour = 9
     start = datetime(start_day.year, start_day.month, start_day.day, start_hour, start_minute, 0)
     if days is None:
         end = datetime(start_day.year + 10, start_day.month, start_day.day, 7, 59, 59) + timedelta(days=1)
-    elif name in EIGHT_FIFTEEN_ACTIVITIES:
-        # 8:15 只影响首日开启时间，结束日仍按标准 07:59:59 结束。
+    elif name in EIGHT_FIFTEEN_ACTIVITIES or name in NINE_O_CLOCK_ACTIVITIES:
+        # 特殊首日开启时间只影响开始时刻，结束日仍按标准 07:59:59 结束。
         end = datetime(start_day.year, start_day.month, start_day.day, 7, 59, 59) + timedelta(days=days)
     else:
         end = start + timedelta(days=days) - timedelta(seconds=1)
